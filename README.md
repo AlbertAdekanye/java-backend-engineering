@@ -66,8 +66,8 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 - [x]Lesson 6: JSON Processing in Java with Jackson
 - [x]Lesson 7: Introduction to Java HttpClient
 - [x]Lesson 8: Sending GET Requests with Java HttpClient
-- [ ]Lesson 9: Sending POST Requests with JSON
-- [ ]Lesson 10: Sending PUT and PATCH Requests
+- [x]Lesson 9: Sending POST Requests with JSON
+- [x]Lesson 10: Sending PUT and PATCH Requests
 - [ ]Lesson 11: Sending DELETE Requests
 - [ ]Lesson 12: HTTP Headers and API Authentication
 - [ ]Lesson 13: Handling HTTP Responses and Errors
