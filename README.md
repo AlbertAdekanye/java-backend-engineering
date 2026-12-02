@@ -68,7 +68,7 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 - [x]Lesson 8: Sending GET Requests with Java HttpClient
 - [x]Lesson 9: Sending POST Requests with JSON
 - [x]Lesson 10: Sending PUT and PATCH Requests
-- [ ]Lesson 11: Sending DELETE Requests
+- [x]Lesson 11: Sending DELETE Requests
 - [ ]Lesson 12: HTTP Headers and API Authentication
 - [ ]Lesson 13: Handling HTTP Responses and Errors
 - [ ]Lesson 14: Asynchronous HTTP Requests with `sendAsync()`
