@@ -21,9 +21,9 @@ public class Main {
         String putJson = """
                 {
                     "id": 1,
-                    "title": "Updated Java Backend Course",
-                    "body": "Learning Java backend engineering",
-                    "userId": 1
+                    "title": "CodeWithKanye Technologies",
+                    "body": "Building professional backend applications with Java",
+                    "userId": 10
                 }
                 """;
 
@@ -55,7 +55,8 @@ public class Main {
 
         String patchJson = """
                 {
-                    "title": "CodeWithKanye Java Backend Journey"
+                    "title": "Mastering Java Backend Development",
+                    "userId": 25
                 }
                 """;
 
