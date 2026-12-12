@@ -71,7 +71,7 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 - [x]Lesson 11: Sending DELETE Requests
 - [x]Lesson 12: HTTP Headers and API Authentication
 - [x]Lesson 13: Handling HTTP Responses and Errors
-- [ ]Lesson 14: Asynchronous HTTP Requests with `sendAsync()`
+- [x]Lesson 14: Asynchronous HTTP Requests with `sendAsync()`
 - [ ]Lesson 15: Build a Java External API Client
 
 **Phase 2 practical project:** Build a Java application that consumes an external REST API, processes JSON responses, sends requests, and handles errors.
