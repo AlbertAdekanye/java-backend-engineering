@@ -18,7 +18,7 @@ public class Main {
             // Build GET request
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(
-                        "https://jsonplaceholder.typicode.com/posts/1"
+                        "https://httpbin.org/status/500"
                     ))
                     .timeout(Duration.ofSeconds(10))
                     .header("Accept", "application/json")
