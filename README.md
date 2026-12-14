@@ -32,8 +32,8 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 | Phase | Topic | Status |
 |---|---|---|
 | 01 | HTTP Fundamentals and Networking | completed |
-| 02 | JSON and Java HttpClient | In Progress |
-| 03 | REST API Design | Not Started |
+| 02 | JSON and Java HttpClient | completed |
+| 03 | REST API Design | In Progress  |
 | 04 | Spring Boot | Not Started |
 | 05 | Authentication and Backend Security | Not Started |
 | 06 | Redis and Caching | Not Started |
@@ -75,6 +75,17 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 - [x]Lesson 15: Build a Java External API Client
 
 **Phase 2 practical project:** Build a Java application that consumes an external REST API, processes JSON responses, sends requests, and handles errors.
+
+## **Phase 3: REST API Design**
+
+- [ ]Lesson 1: Introduction to REST API Design
+- [ ]Lesson 2: REST Resources and Endpoint Naming
+- [ ]Lesson 3: HTTP Methods and CRUD Mapping
+- [ ]Lesson 4: HTTP Status Codes in REST APIs
+- [ ]Lesson 5: Request and Response Design
+- [ ]Lesson 6: API Validation and Error Responses
+- [ ]Lesson 7: Pagination, Filtering and Sorting
+- [ ]Lesson 8: API Versioning and Design Best Practices
 
 ## Main Portfolio Project
 
