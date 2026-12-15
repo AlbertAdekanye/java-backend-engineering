@@ -79,7 +79,7 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 ## **Phase 3: REST API Design**
 
 - [x]Lesson 1: Introduction to REST API Design
-- [ ]Lesson 2: REST Resources and Endpoint Naming
+- [x]Lesson 2: REST Resources and Endpoint Naming
 - [ ]Lesson 3: HTTP Methods and CRUD Mapping
 - [ ]Lesson 4: HTTP Status Codes in REST APIs
 - [ ]Lesson 5: Request and Response Design
