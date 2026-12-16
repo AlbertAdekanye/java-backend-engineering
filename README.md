@@ -82,7 +82,7 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 - [x]Lesson 2: REST Resources and Endpoint Naming
 - [x]Lesson 3: HTTP Methods and CRUD Mapping
 - [x]Lesson 4: HTTP Status Codes in REST APIs
-- [ ]Lesson 5: Request and Response Design
+- [x]Lesson 5: Request and Response Design
 - [ ]Lesson 6: API Validation and Error Responses
 - [ ]Lesson 7: Pagination, Filtering and Sorting
 - [ ]Lesson 8: API Versioning and Design Best Practices
