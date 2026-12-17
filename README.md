@@ -83,8 +83,8 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 - [x]Lesson 3: HTTP Methods and CRUD Mapping
 - [x]Lesson 4: HTTP Status Codes in REST APIs
 - [x]Lesson 5: Request and Response Design
-- [ ]Lesson 6: API Validation and Error Responses
-- [ ]Lesson 7: Pagination, Filtering and Sorting
+- [x]Lesson 6: API Validation and Error Responses
+- [x]Lesson 7: Pagination, Filtering and Sorting
 - [ ]Lesson 8: API Versioning and Design Best Practices
 
 ## Main Portfolio Project
