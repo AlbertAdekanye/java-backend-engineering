@@ -89,7 +89,7 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 
 ## **Phase 4: Spring Boot**
 
-- [ ]Lesson 1: Introduction to Spring Boot
+- [x]Lesson 1: Introduction to Spring Boot
 - [ ]Lesson 2: Spring Boot Project Structure and Configuration
 - [ ]Lesson 3: Building REST Controllers
 - [ ]Lesson 4: Path Variables, Query Parameters and Request Bodies
