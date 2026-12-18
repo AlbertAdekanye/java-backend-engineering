@@ -33,8 +33,8 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 |---|---|---|
 | 01 | HTTP Fundamentals and Networking | completed |
 | 02 | JSON and Java HttpClient | completed |
-| 03 | REST API Design | In Progress  |
-| 04 | Spring Boot | Not Started |
+| 03 | REST API Design | completed |
+| 04 | Spring Boot |  In Progress |
 | 05 | Authentication and Backend Security | Not Started |
 | 06 | Redis and Caching | Not Started |
 | 07 | Apache Kafka and Event-Driven Architecture | Not Started |
@@ -85,7 +85,18 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 - [x]Lesson 5: Request and Response Design
 - [x]Lesson 6: API Validation and Error Responses
 - [x]Lesson 7: Pagination, Filtering and Sorting
-- [ ]Lesson 8: API Versioning and Design Best Practices
+- [x]Lesson 8: API Versioning and Design Best Practices
+
+## **Phase 4: Spring Boot**
+
+- [ ]Lesson 1: Introduction to Spring Boot
+- [ ]Lesson 2: Spring Boot Project Structure and Configuration
+- [ ]Lesson 3: Building REST Controllers
+- [ ]Lesson 4: Path Variables, Query Parameters and Request Bodies
+- [ ]Lesson 5: Services and Dependency Injection
+- [ ]Lesson 6: DTOs and Request Validation
+- [ ]Lesson 7: Database Integration with Spring Data JPA
+- [ ]Lesson 8: Build a Complete CRUD REST API
 
 ## Main Portfolio Project
 
