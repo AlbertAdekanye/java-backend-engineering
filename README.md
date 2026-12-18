@@ -91,7 +91,7 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 
 - [x]Lesson 1: Introduction to Spring Boot
 - [X]Lesson 2: Spring Boot Project Structure and Configuration
-- [ ]Lesson 3: Building REST Controllers
+- [x]Lesson 3: Building REST Controllers
 - [ ]Lesson 4: Path Variables, Query Parameters and Request Bodies
 - [ ]Lesson 5: Services and Dependency Injection
 - [ ]Lesson 6: DTOs and Request Validation
