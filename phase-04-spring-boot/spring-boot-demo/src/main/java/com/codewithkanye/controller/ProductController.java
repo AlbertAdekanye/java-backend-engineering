@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.codewithkanye.Product;
+import com.codewithkanye.model.Product;
 import com.codewithkanye.service.ProductService;
 
 @RestController
@@ -63,5 +63,11 @@ public class ProductController {
     @GetMapping("/featured")
     public Product getFeaturedProduct() {
         return productService.getFeaturedProduct();
+    }
+
+    // Get product count
+    @GetMapping("/count")
+    public int getProductCount() {
+        return productService.getProductCount();
     }
 }

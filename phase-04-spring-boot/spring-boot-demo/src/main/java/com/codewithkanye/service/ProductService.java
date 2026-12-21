@@ -1,10 +1,11 @@
 
 package com.codewithkanye.service;
 
-import com.codewithkanye.Product;
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import com.codewithkanye.model.Product;
 
 @Service
 public class ProductService {
@@ -53,5 +54,10 @@ public class ProductService {
     // Receive a product
     public Product createProduct(Product product) {
         return product;
+    }
+
+    // Get product count
+    public int getProductCount() {
+        return products.size();
     }
 }
