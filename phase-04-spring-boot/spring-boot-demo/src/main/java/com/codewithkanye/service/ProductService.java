@@ -6,9 +6,10 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.codewithkanye.model.Product;
 import com.codewithkanye.dto.ProductRequest;
 import com.codewithkanye.dto.ProductResponse;
+import com.codewithkanye.exception.ProductNotFoundException;
+import com.codewithkanye.model.Product;
 
 @Service
 public class ProductService {
@@ -45,7 +46,9 @@ public class ProductService {
             .filter(product -> product.id().equals(id))
             .findFirst()
             .map(this::toResponse)
-            .orElse(null);
+            .orElseThrow(() -> new ProductNotFoundException(
+                "Product with ID " + id + " was not found"
+            ));
     }
 
     // Search products
