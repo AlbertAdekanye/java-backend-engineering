@@ -1,6 +1,12 @@
+
 spring:
   application:
     name: codewithkanye-api
 
 server:
   port: 8081
+
+logging:
+  level:
+    root: INFO
+    com.codewithkanye: DEBUG

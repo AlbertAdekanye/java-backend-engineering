@@ -11,8 +11,14 @@ import com.codewithkanye.dto.ProductResponse;
 import com.codewithkanye.exception.ProductNotFoundException;
 import com.codewithkanye.model.Product;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 @Service
 public class ProductService {
+    
+    private static final Logger logger =
+        LoggerFactory.getLogger(ProductService.class);
 
     private final List<Product> products = new ArrayList<>(
         List.of(
@@ -35,6 +41,7 @@ public class ProductService {
 
     // Get all products
     public List<ProductResponse> getAllProducts() {
+        logger.info("Fetching all products");
         return products.stream()
             .map(this::toResponse)
             .toList();
@@ -42,6 +49,9 @@ public class ProductService {
 
     // Get product by ID
     public ProductResponse getProductById(Long id) {
+
+        logger.debug("Searching for product with ID: {}", id);
+
         return products.stream()
             .filter(product -> product.id().equals(id))
             .findFirst()
@@ -52,15 +62,25 @@ public class ProductService {
     }
 
     // Search products
+
     public List<ProductResponse> searchProducts(String name) {
-        return products.stream()
-            .filter(product ->
-                product.name().toLowerCase()
-                    .contains(name.toLowerCase())
-            )
-            .map(this::toResponse)
-            .toList();
+    
+        logger.info("Searching products with name: {}", name);
+    
+        List<ProductResponse> results = products.stream()
+                .filter(product -> product.name()
+                        .toLowerCase()
+                        .contains(name.toLowerCase()))
+                .map(this::toResponse)
+                .toList();
+    
+        if (results.isEmpty()) {
+            logger.warn("No products found matching: {}", name);
+        }
+    
+        return results;
     }
+
 
     // Filter products by maximum price
     public List<ProductResponse> getProductsByMaxPrice(double maxPrice) {
@@ -81,6 +101,7 @@ public class ProductService {
 
     // Create product
     public ProductResponse createProduct(ProductRequest request) {
+        logger.info("Creating product: {}", request.name());
 
         Product product = new Product(
             nextProductId++,
