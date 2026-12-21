@@ -1,59 +1,93 @@
 
 package com.codewithkanye.service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 
 import com.codewithkanye.model.Product;
+import com.codewithkanye.dto.ProductRequest;
+import com.codewithkanye.dto.ProductResponse;
 
 @Service
 public class ProductService {
 
-    private final List<Product> products = List.of(
-        new Product(1L, "Laptop", 850000),
-        new Product(2L, "Keyboard", 45000),
-        new Product(3L, "Mouse", 25000)
+    private final List<Product> products = new ArrayList<>(
+        List.of(
+            new Product(1L, "Laptop", 850000),
+            new Product(2L, "Keyboard", 45000),
+            new Product(3L, "Mouse", 25000)
+        )
     );
 
+    private Long nextProductId = 5L;
+
+    // Convert Product to ProductResponse
+    private ProductResponse toResponse(Product product) {
+        return new ProductResponse(
+            product.id(),
+            product.name(),
+            product.price()
+        );
+    }
+
     // Get all products
-    public List<Product> getAllProducts() {
-        return products;
+    public List<ProductResponse> getAllProducts() {
+        return products.stream()
+            .map(this::toResponse)
+            .toList();
     }
 
     // Get product by ID
-    public Product getProductById(Long id) {
+    public ProductResponse getProductById(Long id) {
         return products.stream()
             .filter(product -> product.id().equals(id))
             .findFirst()
+            .map(this::toResponse)
             .orElse(null);
     }
 
-    // Search products by name
-    public List<Product> searchProducts(String name) {
+    // Search products
+    public List<ProductResponse> searchProducts(String name) {
         return products.stream()
             .filter(product ->
                 product.name().toLowerCase()
                     .contains(name.toLowerCase())
             )
+            .map(this::toResponse)
             .toList();
     }
 
     // Filter products by maximum price
-    public List<Product> getProductsByMaxPrice(double maxPrice) {
+    public List<ProductResponse> getProductsByMaxPrice(double maxPrice) {
         return products.stream()
             .filter(product -> product.price() <= maxPrice)
+            .map(this::toResponse)
             .toList();
     }
 
     // Get featured product
-    public Product getFeaturedProduct() {
-        return new Product(4L, "Gaming Monitor", 350000);
+    public ProductResponse getFeaturedProduct() {
+        return new ProductResponse(
+            4L,
+            "Gaming Monitor",
+            350000
+        );
     }
 
-    // Receive a product
-    public Product createProduct(Product product) {
-        return product;
+    // Create product
+    public ProductResponse createProduct(ProductRequest request) {
+
+        Product product = new Product(
+            nextProductId++,
+            request.name(),
+            request.price()
+        );
+
+        products.add(product);
+
+        return toResponse(product);
     }
 
     // Get product count

@@ -3,6 +3,8 @@ package com.codewithkanye.controller;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -11,7 +13,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.codewithkanye.model.Product;
+import com.codewithkanye.dto.ProductRequest;
+import com.codewithkanye.dto.ProductResponse;
 import com.codewithkanye.service.ProductService;
 
 @RestController
@@ -27,41 +30,41 @@ public class ProductController {
 
     // Get all products
     @GetMapping
-    public List<Product> getProducts() {
+    public List<ProductResponse> getProducts() {
         return productService.getAllProducts();
     }
 
     // Get product by ID
     @GetMapping("/{id}")
-    public Product getProductById(@PathVariable Long id) {
+    public ProductResponse getProductById(
+            @PathVariable Long id) {
         return productService.getProductById(id);
     }
 
     // Search products
     @GetMapping("/search")
-    public List<Product> searchProducts(
-        @RequestParam String name
-    ) {
+    public List<ProductResponse> searchProducts(
+            @RequestParam String name) {
         return productService.searchProducts(name);
     }
 
     // Filter products by price
     @GetMapping("/price-filter")
-    public List<Product> getProductsByMaxPrice(
-        @RequestParam double maxPrice
-    ) {
+    public List<ProductResponse> getProductsByMaxPrice(
+            @RequestParam double maxPrice) {
         return productService.getProductsByMaxPrice(maxPrice);
     }
 
-    // Create product
+    // Create product with validation
     @PostMapping
-    public Product createProduct(@RequestBody Product product) {
-        return productService.createProduct(product);
+    public ProductResponse createProduct(
+            @Valid @RequestBody ProductRequest request) {
+        return productService.createProduct(request);
     }
 
     // Featured product
     @GetMapping("/featured")
-    public Product getFeaturedProduct() {
+    public ProductResponse getFeaturedProduct() {
         return productService.getFeaturedProduct();
     }
 
