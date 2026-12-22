@@ -1,102 +1,50 @@
-
 package com.codewithkanye.service;
 
-import java.util.ArrayList;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import com.codewithkanye.dto.ProductRequest;
 import com.codewithkanye.dto.ProductResponse;
 import com.codewithkanye.exception.ProductNotFoundException;
 import com.codewithkanye.model.Product;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import com.codewithkanye.repository.ProductRepository;
 
 @Service
 public class ProductService {
-    
+
     private static final Logger logger =
-        LoggerFactory.getLogger(ProductService.class);
+            LoggerFactory.getLogger(ProductService.class);
 
-    private final List<Product> products = new ArrayList<>(
-        List.of(
-            new Product(1L, "Laptop", 850000),
-            new Product(2L, "Keyboard", 45000),
-            new Product(3L, "Mouse", 25000)
-        )
-    );
+    private final ProductRepository productRepository;
 
-    private Long nextProductId = 5L;
-
-    // Convert Product to ProductResponse
-    private ProductResponse toResponse(Product product) {
-        return new ProductResponse(
-            product.id(),
-            product.name(),
-            product.price()
-        );
+    // Constructor injection
+    public ProductService(ProductRepository productRepository) {
+        this.productRepository = productRepository;
     }
 
     // Get all products
     public List<ProductResponse> getAllProducts() {
         logger.info("Fetching all products");
-        return products.stream()
-            .map(this::toResponse)
-            .toList();
+
+        return productRepository.findAll()
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 
     // Get product by ID
     public ProductResponse getProductById(Long id) {
-
         logger.debug("Searching for product with ID: {}", id);
 
-        return products.stream()
-            .filter(product -> product.id().equals(id))
-            .findFirst()
-            .map(this::toResponse)
-            .orElseThrow(() -> new ProductNotFoundException(
-                "Product with ID " + id + " was not found"
-            ));
-    }
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(
+                        "Product with ID " + id + " was not found"
+                ));
 
-    // Search products
-
-    public List<ProductResponse> searchProducts(String name) {
-    
-        logger.info("Searching products with name: {}", name);
-    
-        List<ProductResponse> results = products.stream()
-                .filter(product -> product.name()
-                        .toLowerCase()
-                        .contains(name.toLowerCase()))
-                .map(this::toResponse)
-                .toList();
-    
-        if (results.isEmpty()) {
-            logger.warn("No products found matching: {}", name);
-        }
-    
-        return results;
-    }
-
-
-    // Filter products by maximum price
-    public List<ProductResponse> getProductsByMaxPrice(double maxPrice) {
-        return products.stream()
-            .filter(product -> product.price() <= maxPrice)
-            .map(this::toResponse)
-            .toList();
-    }
-
-    // Get featured product
-    public ProductResponse getFeaturedProduct() {
-        return new ProductResponse(
-            4L,
-            "Gaming Monitor",
-            350000
-        );
+        return toResponse(product);
     }
 
     // Create product
@@ -104,18 +52,64 @@ public class ProductService {
         logger.info("Creating product: {}", request.name());
 
         Product product = new Product(
-            nextProductId++,
-            request.name(),
-            request.price()
+                null,
+                request.name(),
+                request.price()
         );
 
-        products.add(product);
+        Product savedProduct = productRepository.save(product);
+
+        logger.info("Product created successfully with ID: {}",
+                savedProduct.getId());
+
+        return toResponse(savedProduct);
+    }
+
+    // Search products
+    public List<ProductResponse> searchProducts(String name) {
+        logger.info("Searching products with name: {}", name);
+
+        return productRepository
+                .findByNameContainingIgnoreCase(name)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    // Filter products by maximum price
+    public List<ProductResponse> getProductsByMaxPrice(double maxPrice) {
+        logger.info("Filtering products with maximum price: {}", maxPrice);
+    
+        return productRepository
+                .findByPriceLessThanEqual(maxPrice)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    // Get product count
+    public long getProductCount() {
+        return productRepository.count();
+    }
+
+    // Get featured product
+    public ProductResponse getFeaturedProduct() {
+        logger.info("Fetching featured product");
+
+        Product product = productRepository.findById(4L)
+                .orElseThrow(() -> new ProductNotFoundException(
+                        "Featured product was not found"
+                ));
 
         return toResponse(product);
     }
 
-    // Get product count
-    public int getProductCount() {
-        return products.size();
+    // Convert Product entity to ProductResponse DTO
+    private ProductResponse toResponse(Product product) {
+        return new ProductResponse(
+                product.getId(),
+                product.getName(),
+                product.getPrice()
+        );
     }
 }

@@ -3,8 +3,6 @@ package com.codewithkanye.controller;
 
 import java.util.List;
 
-import jakarta.validation.Valid;
-
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,6 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.codewithkanye.dto.ProductRequest;
 import com.codewithkanye.dto.ProductResponse;
 import com.codewithkanye.service.ProductService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/products")
@@ -70,7 +70,7 @@ public class ProductController {
 
     // Get product count
     @GetMapping("/count")
-    public int getProductCount() {
+    public long getProductCount() {
         return productService.getProductCount();
     }
 }
