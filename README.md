@@ -97,8 +97,8 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 - [x]Lesson 6: DTOs and Request Validation
 - [x]Lesson 7: Global Exception Handling
 - [x]Lesson 8: Logging in Spring Boot
-- [ ]Lesson 9: Database Integration with Spring Data JPA 
-- [ ]Lesson 10: Build a Complete CRUD REST API
+- [x]Lesson 9: Database Integration with Spring Data JPA 
+- [x]Lesson 10: Build a Complete CRUD REST API
 
 ## Main Portfolio Project
 

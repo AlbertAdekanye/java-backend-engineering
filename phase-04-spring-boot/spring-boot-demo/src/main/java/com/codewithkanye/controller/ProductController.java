@@ -15,6 +15,13 @@ import com.codewithkanye.dto.ProductRequest;
 import com.codewithkanye.dto.ProductResponse;
 import com.codewithkanye.service.ProductService;
 
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PutMapping;
+
+import org.springframework.web.bind.annotation.PatchMapping;
+import com.codewithkanye.dto.ProductUpdateRequest;
+import org.springframework.web.bind.annotation.DeleteMapping;
+
 import jakarta.validation.Valid;
 
 @RestController
@@ -72,5 +79,39 @@ public class ProductController {
     @GetMapping("/count")
     public long getProductCount() {
         return productService.getProductCount();
+    }
+
+    // Update product
+    @PutMapping("/{id}")
+    public ResponseEntity<ProductResponse> updateProduct(
+            @PathVariable Long id,
+            @Valid @RequestBody ProductRequest request) {
+
+        ProductResponse updatedProduct =
+                productService.updateProduct(id, request);
+
+        return ResponseEntity.ok(updatedProduct);
+    }
+
+    // Partially update product
+    @PatchMapping("/{id}")
+    public ResponseEntity<ProductResponse> patchProduct(
+            @PathVariable Long id,
+            @Valid @RequestBody ProductUpdateRequest request) {
+
+        ProductResponse updatedProduct =
+                productService.patchProduct(id, request);
+
+        return ResponseEntity.ok(updatedProduct);
+    }
+
+    // Delete product
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteProduct(
+            @PathVariable Long id) {
+            
+        productService.deleteProduct(id);
+            
+        return ResponseEntity.noContent().build();
     }
 }

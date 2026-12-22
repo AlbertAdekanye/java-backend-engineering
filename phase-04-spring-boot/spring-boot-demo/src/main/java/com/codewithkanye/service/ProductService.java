@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.codewithkanye.dto.ProductRequest;
 import com.codewithkanye.dto.ProductResponse;
+import com.codewithkanye.dto.ProductUpdateRequest;
 import com.codewithkanye.exception.ProductNotFoundException;
 import com.codewithkanye.model.Product;
 import com.codewithkanye.repository.ProductRepository;
@@ -79,7 +80,7 @@ public class ProductService {
     // Filter products by maximum price
     public List<ProductResponse> getProductsByMaxPrice(double maxPrice) {
         logger.info("Filtering products with maximum price: {}", maxPrice);
-    
+
         return productRepository
                 .findByPriceLessThanEqual(maxPrice)
                 .stream()
@@ -111,5 +112,65 @@ public class ProductService {
                 product.getName(),
                 product.getPrice()
         );
+    }
+
+    // Update an existing product
+    public ProductResponse updateProduct(Long id, ProductRequest request) {
+        logger.info("Updating product with ID: {}", id);
+
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(
+                        "Product with ID " + id + " was not found"
+                ));
+
+        product.setName(request.name());
+        product.setPrice(request.price());
+
+        Product updatedProduct = productRepository.save(product);
+
+        logger.info("Product updated successfully with ID: {}", id);
+
+        return toResponse(updatedProduct);
+    }
+
+    // Partially update a product
+    public ProductResponse patchProduct(
+            Long id,
+            ProductUpdateRequest request) {
+
+        logger.info("Partially updating product with ID: {}", id);
+
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(
+                        "Product with ID " + id + " was not found"
+                ));
+
+        if (request.name() != null) {
+            product.setName(request.name());
+        }
+
+        if (request.price() != null) {
+            product.setPrice(request.price());
+        }
+
+        Product updatedProduct = productRepository.save(product);
+
+        logger.info("Product partially updated successfully with ID: {}", id);
+
+        return toResponse(updatedProduct);
+    }
+
+    // Delete product
+    public void deleteProduct(Long id) {
+        logger.info("Deleting product with ID: {}", id);
+    
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(
+                        "Product with ID " + id + " was not found"
+                ));
+            
+        productRepository.delete(product);
+            
+        logger.info("Product deleted successfully with ID: {}", id);
     }
 }
