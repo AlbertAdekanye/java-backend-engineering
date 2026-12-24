@@ -100,6 +100,23 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 - [x]Lesson 9: Database Integration with Spring Data JPA 
 - [x]Lesson 10: Build a Complete CRUD REST API
 
+## **Phase 5: Spring Security and Authentication**
+
+- [ ] Lesson 1: Introduction to Spring Security
+- [ ] Lesson 2: Authentication vs Authorization
+- [ ] Lesson 3: Spring Security Configuration
+- [ ] Lesson 4: Password Hashing with BCrypt
+- [ ] Lesson 5: User Entity and User Repository
+- [ ] Lesson 6: User Registration
+- [ ] Lesson 7: Login and Authentication
+- [ ] Lesson 8: JWT Fundamentals
+- [ ] Lesson 9: JWT Generation and Validation
+- [ ] Lesson 10: Protecting REST API Endpoints
+- [ ] Lesson 11: Role-Based Access Control
+- [ ] Lesson 12: Custom Security Exception Handling
+- [ ] Lesson 13: Testing Secured APIs
+- [ ] Lesson 14: Build a Complete Authentication System
+
 ## Main Portfolio Project
 
 Evolve the existing Inventory Management System into a production-style backend application featuring:
