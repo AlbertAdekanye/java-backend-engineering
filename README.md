@@ -102,7 +102,7 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 
 ## **Phase 5: Spring Security and Authentication**
 
-- [ ] Lesson 1: Introduction to Spring Security
+- [x] Lesson 1: Introduction to Spring Security
 - [ ] Lesson 2: Authentication vs Authorization
 - [ ] Lesson 3: Spring Security Configuration
 - [ ] Lesson 4: Password Hashing with BCrypt
