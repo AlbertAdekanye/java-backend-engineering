@@ -106,7 +106,7 @@ Become a competent Java Backend Engineer capable of independently designing, dev
 - [x] Lesson 2: Authentication vs Authorization
 - [x] Lesson 3: Spring Security Configuration
 - [x] Lesson 4: Password Hashing with BCrypt
-- [ ] Lesson 5: User Entity and User Repository
+- [x] Lesson 5: User Entity and User Repository
 - [ ] Lesson 6: User Registration
 - [ ] Lesson 7: Login and Authentication
 - [ ] Lesson 8: JWT Fundamentals
