@@ -62,4 +62,21 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.BAD_REQUEST)
                 .body(errors);
     }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+        public ResponseEntity<Map<String, Object>> handleIllegalArgument(
+                IllegalArgumentException exception) {
+                
+            logger.warn("Registration rejected: {}", exception.getMessage());
+                
+            Map<String, Object> errorResponse = Map.of(
+                    "status", 409,
+                    "error", "Conflict",
+                    "message", exception.getMessage()
+            );
+    
+            return ResponseEntity
+                    .status(HttpStatus.CONFLICT)
+                    .body(errorResponse);
+        }
 }
