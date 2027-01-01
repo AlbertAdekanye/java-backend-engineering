@@ -6,12 +6,12 @@ import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.security.core.AuthenticationException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -77,6 +77,23 @@ public class GlobalExceptionHandler {
     
             return ResponseEntity
                     .status(HttpStatus.CONFLICT)
+                    .body(errorResponse);
+        }
+
+       @ExceptionHandler(AuthenticationException.class)
+                public ResponseEntity<Map<String, Object>> handleAuthenticationException(
+                         AuthenticationException exception) {
+
+            logger.warn("Authentication failed: {}", exception.getMessage());
+
+            Map<String, Object> errorResponse = Map.of(
+                    "status", 401,
+                    "error", "Unauthorized",
+                    "message", "Invalid username or password"
+            );
+
+            return ResponseEntity
+                    .status(HttpStatus.UNAUTHORIZED)
                     .body(errorResponse);
         }
 }
